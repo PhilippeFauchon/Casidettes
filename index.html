@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASIDETTES</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/game.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ÉCRAN 1 : ACCUEIL -->
+    <div id="ecran-accueil" class="ecran actif">
+
+        <img id="accueil-fond" src="Images/Fond-acceuil.png" alt="fond accueil">
+
+        <nav id="accueil-menu">
+
+            <div class="menu-item">
+                <span class="menu-label" id="btn-jouer">JOUER</span>
+                <img class="main-survol" src="Images/main.png" alt="">
+            </div>
+
+            <div class="menu-item">
+                <span class="menu-label" id="btn-options">OPTIONS</span>
+                <img class="main-survol" src="Images/main.png" alt="">
+            </div>
+
+            <div class="menu-item">
+                <span class="menu-label" id="btn-quitter-menu">QUITTER</span>
+                <img class="main-survol" src="Images/main.png" alt="">
+            </div>
+
+        </nav>
+    </div>
+
+
+    <!-- ÉCRAN 2 : CINÉMATIQUE -->
+    <div id="ecran-cine" class="ecran">
+        <img id="cine-fond" src="Images/Fond-acceuil.png" alt="cinématique">
+        <div id="cine-fondu"></div>
+    </div>
+
+
+    <!-- ÉCRAN 3 : JEU -->
+    <div id="ecran-jeu" class="ecran">
+
+        <img id="jeu-bonhomme" src="Images/bonhomme.png" alt="bonhomme">
+
+        <button id="btn-quitter-niveau">QUITTER</button>
+
+        <div id="jeu-machine-zone">
+            <img id="jeu-machine-img" src="Images/machine.png" alt="machine à sous">
+            <div id="machine-ecran">
+                <div class="rouleau" id="r1">7</div>
+                <div class="rouleau" id="r2">7</div>
+                <div class="rouleau" id="r3">7</div>
+            </div>
+        </div>
+
+        <div id="jeu-bas">
+            <div id="barre-argent">
+                <span id="signe-dollar">$$$</span>
+                <span id="valeur-argent">100</span>
+            </div>
+            <div id="rangee-mise">
+                <button class="btn-mise actif" onclick="sonDing(); changerMise(5, this)">5</button>
+                <button class="btn-mise" onclick="sonDing(); changerMise(10, this)">10</button>
+                <button class="btn-mise" onclick="sonDing(); changerMise(15, this)">15</button>
+            </div>
+            <button id="btn-parier" onclick="sonDing(); lancerSpin()">&#9654; PARIER</button>
+        </div>
+
+        <div id="flash-resultat"></div>
+
+    </div>
+
+
+    <!-- ÉCRAN 4 : JACKPOT -->
+    <div id="ecran-jackpot" class="ecran">
+        <div id="zone-confettis"></div>
+        <img id="jackpot-img" src="Images/jackpot.png" alt="jackpot">
+        <div id="jackpot-boutons">
+            <button id="btn-continuer">CONTINUER &rarr;</button>
+        </div>
+    </div>
+
+
+    <!-- ÉCRAN 5 : FIN -->
+    <div id="ecran-fin" class="ecran">
+        <img id="fin-fond" src="Images/Fond-niveau.png" alt="fond">
+        <img id="fin-employe" src="Images/bonhomme.png" alt="employé de casino">
+        <div id="bulle-dialogue">
+            <span id="bulle-titre"></span>
+            <br>
+            <span id="bulle-texte"></span>
+            <span id="bulle-curseur"></span>
+        </div>
+        <button id="btn-fin-quitter">QUITTER</button>
+    </div>
+
+    <!-- Message qui apparaît quand on clique OPTIONS -->
+    <div id="message-options">
+        Soit tu joues, soit tu quittes, il n'y a pas d'autres options
+    </div>
+
+    <!-- Message qui apparaît quand on clique QUITTER -->
+    <div id="message-quitter">
+        Sage décision, tu peux quitter la page
+    </div>
+
+</body>
+
+</html>

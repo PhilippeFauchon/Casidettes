@@ -1,0 +1,763 @@
+/* ============================================
+   STYLES GÉNÉRAUX
+   ============================================ */
+
+/*Police d'ecriture*/
+@font-face {
+    font-family: 'Casino';
+    src: url('fonts/casino_2/Casino.ttf');
+}
+
+/* Enlève les marges par défaut du navigateur */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Le body et le html prennent toute la fenêtre, rien ne déborde */
+/* APRÈS */
+html,
+body {
+    width: 100vw;
+    /* vw = largeur exacte de la fenêtre visible */
+    height: 100vh;
+    /* vh = hauteur exacte de la fenêtre visible */
+    overflow: hidden;
+    background: #8B0000;
+    /* rouge foncé, comme le fond de ton image */
+    font-family: 'Casino', Georgia, serif;
+}
+
+
+/* ============================================
+   SYSTÈME D'ÉCRANS
+   Chaque "page" du jeu est un div.ecran.
+   Par défaut ils sont cachés (display:none).
+   Quand on ajoute la classe "actif", il devient visible.
+   ============================================ */
+
+.ecran {
+    /* Prend toute la fenêtre */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Caché par défaut */
+    display: none;
+
+    /* Centre le contenu au milieu */
+    align-items: center;
+    justify-content: center;
+}
+
+/* L'écran actif s'affiche (display:flex pour pouvoir centrer) */
+.ecran.actif {
+    display: flex;
+}
+
+
+/* ============================================
+   ÉCRAN ACCUEIL
+   ============================================ */
+
+#ecran-accueil {
+    /* Aligne le contenu à gauche */
+    justify-content: flex-start;
+}
+
+/* L'image de fond occupe tout l'écran */
+#accueil-fond {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    /* étire l'image pour remplir exactement, pas de bande noire */
+}
+
+/* Le menu se place par-dessus le fond */
+/* Le menu — fixe la hauteur pour que QUITTER reste visible */
+#accueil-menu {
+    position: absolute;
+    left: 4%;
+    top: 42%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+/* Chaque ligne du menu (texte + main) */
+.menu-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+}
+
+/* Le texte du menu */
+.menu-label {
+    font-size: clamp(32px, 4.5vw, 72px);
+    /* taille adaptée à l'écran */
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: white;
+    text-shadow: 3px 3px 0 black;
+    /* transition = animation douce quand le style change */
+    transition: transform 0.12s, filter 0.12s, letter-spacing 0.12s;
+    line-height: 1.2;
+    user-select: none;
+    /* empêche la sélection de texte au clic */
+}
+
+/* Le label "QUITTER" est jaune */
+.menu-label.jaune {
+    color: #FFD700;
+}
+
+/* Au survol : le texte grossit et s'éclaircit */
+.menu-label:hover {
+    transform: translateX(8px) scale(1.05);
+    filter: brightness(1.5);
+    letter-spacing: 8px;
+    color: #FFD700;
+    /* ← ajoute juste cette ligne */
+}
+
+/* L'image de la main, cachée par défaut */
+/* La main — encore plus grande */
+.main-survol {
+    position: absolute;
+    /* ← sort la main du flux, elle n'affecte plus rien */
+    left: 100%;
+    /* se place juste à droite du texte */
+    top: 50%;
+    transform: translateY(-50%) translateX(-10px) rotate(-15deg);
+    width: 20vw;
+    /* grande comme tu veux */
+    height: auto;
+    opacity: 0;
+    transition: opacity 0.18s, transform 0.18s;
+    pointer-events: none;
+}
+
+/* Au survol du menu-item, la main apparaît */
+.menu-item:hover .main-survol {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) rotate(-15deg);
+}
+
+
+/* ============================================
+   ÉCRAN CINÉMATIQUE
+   (le zoom avant qui amène au jeu)
+   ============================================ */
+
+#ecran-cine {
+    background: #8B0000;
+    /* même rouge foncé que le body */
+    overflow: hidden;
+}
+
+/* L'image qui va être zoomée */
+#cine-fond {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    /* ← ajoute ça */
+    transform-origin: center center;
+    will-change: transform;
+}
+
+/* Voile noir pour faire fondu au noir */
+#cine-fondu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    /* invisible au départ */
+    pointer-events: none;
+}
+
+
+/* ============================================
+   ÉCRAN JEU
+   ============================================ */
+#jeu-bonhomme {
+    position: absolute;
+    bottom: -30%;
+    left: -5%;
+    height: 120%;
+    width: auto;
+    z-index: 10;
+}
+
+#ecran-jeu {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 50px;
+    /* ← remet 16px */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Zone qui contient la machine et l'écran des rouleaux */
+#jeu-machine-zone {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    /* était center, change en flex-end */
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+}
+
+/* L'image de la machine */
+#jeu-machine-img {
+    height: min(90vh, 90vw);
+    width: auto;
+    object-fit: contain;
+    filter: brightness(1.08);
+    margin-bottom: -20px;
+    /* ajuste le nombre jusqu'à ce que ça tombe bien */
+}
+
+/* L'écran des 3 rouleaux, positionné sur la machine */
+#machine-ecran {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 41%;
+    height: 20%;
+    border: 3px solid #1a3a7a;
+    border-radius: 3px;
+    background: rgba(0, 8, 55, 0.90);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    overflow: hidden;
+}
+
+/* Un rouleau individuel */
+.rouleau {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(18px, 3.5vw, 46px);
+    color: #FFD700;
+    text-shadow: 0 0 12px rgba(255, 200, 0, 1);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rouleau:last-child {
+    border-right: none;
+}
+
+/* Animation de spin : le chiffre clignote rapidement */
+.rouleau.tourne {
+    animation: clignoter 0.07s infinite;
+}
+
+@keyframes clignoter {
+    0% {
+        opacity: 1;
+        color: #FFD700;
+    }
+
+    45% {
+        opacity: 0.25;
+        color: #88aaff;
+    }
+
+    100% {
+        opacity: 1;
+        color: #FFD700;
+    }
+}
+
+/* La zone du bas (argent + boutons) */
+#jeu-bas {
+    position: absolute;
+    bottom: 80px;
+    /* monte l'interface */
+    right: 40px;
+    /* distance de la droite */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+}
+
+/* Barre d'argent */
+#barre-argent {
+    background: linear-gradient(90deg, rgba(9, 61, 0, 0.88), rgba(21, 122, 0, 0.88));
+    border: 2px solid #2acc00;
+    border-radius: 7px;
+    padding: 5px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#signe-dollar {
+    font-size: clamp(12px, 1.8vw, 20px);
+    color: #FFD700;
+    letter-spacing: 3px;
+}
+
+#valeur-argent {
+    font-size: clamp(17px, 2.8vw, 30px);
+    color: white;
+    font-weight: 900;
+    min-width: 52px;
+    text-align: right;
+}
+
+/* Rangée des boutons de mise */
+#rangee-mise {
+    display: flex;
+    gap: 10px;
+}
+
+/* Un bouton de mise */
+.btn-mise {
+    font-family: Georgia, serif;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #555;
+    color: #bbb;
+    font-size: clamp(12px, 1.7vw, 19px);
+    padding: 6px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.12s;
+}
+
+/* Bouton de mise sélectionné (actif) */
+.btn-mise.actif {
+    background: linear-gradient(180deg, #cc2000, #880000);
+    border-color: #ff4422;
+    color: white;
+}
+
+.btn-mise:hover:not(.actif) {
+    border-color: #aaa;
+    color: white;
+}
+
+/* Bouton PARIER */
+#btn-parier {
+    font-family: Georgia, serif;
+    background: radial-gradient(ellipse at 40% 30%, #ff3300, #990000);
+    border: 3px solid #ff5533;
+    color: white;
+    font-size: clamp(15px, 2.4vw, 26px);
+    letter-spacing: 4px;
+    padding: 11px 46px;
+    border-radius: 50px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7);
+    transition: transform 0.1s;
+}
+
+#btn-parier:hover {
+    transform: scale(1.07);
+}
+
+#btn-parier:active {
+    transform: scale(0.93);
+}
+
+#btn-parier:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Message "WIN" ou "LOSE" qui apparaît brièvement */
+#flash-resultat {
+    position: fixed;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(22px, 4.5vw, 52px);
+    padding: 10px 26px;
+    border-radius: 10px;
+    pointer-events: none;
+    opacity: 0;
+    /* invisible par défaut */
+    transition: opacity 0.22s;
+    white-space: nowrap;
+    z-index: 99;
+}
+
+#flash-resultat.visible {
+    opacity: 1;
+}
+
+#flash-resultat.gain {
+    color: #00ff88;
+    text-shadow: 0 0 20px rgba(0, 255, 120, 0.8);
+    background: rgba(0, 0, 0, 0.65);
+}
+
+#flash-resultat.perte {
+    color: #ff4444;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.65);
+}
+
+#btn-quitter-niveau {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'Casino', Georgia, serif;
+    background: linear-gradient(180deg, #cc1100, #880000);
+    border: 3px solid #ff3311;
+    color: white;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    z-index: 30;
+}
+
+
+/* ============================================
+   ÉCRAN JACKPOT
+   ============================================ */
+
+#ecran-jackpot {
+    background: radial-gradient(ellipse at center, #200000, #000);
+    flex-direction: column;
+    gap: 28px;
+    overflow: hidden;
+}
+
+/* Zone où tombent les confettis */
+#zone-confettis {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Image "JACKPOT!" */
+#jackpot-img {
+    width: clamp(220px, 44vw, 540px);
+    mix-blend-mode: screen;
+    position: relative;
+    z-index: 10;
+    animation: apparaitre 0.4s cubic-bezier(0.2, 0, 0.3, 1.4) forwards;
+}
+
+@keyframes apparaitre {
+    0% {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animation de clignotement sur le jackpot */
+.jackpot-brille {
+    animation: briller 0.36s ease-in-out infinite alternate;
+}
+
+@keyframes briller {
+    from {
+        filter: drop-shadow(0 0 30px rgba(255, 100, 0, 0.4)) brightness(1);
+    }
+
+    to {
+        filter: drop-shadow(0 0 80px rgba(255, 230, 0, 1)) brightness(1.5);
+    }
+}
+
+/* Boutons du jackpot */
+#jackpot-boutons {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    /* fadeUp = monte depuis le bas en apparaissant */
+    animation: monterApparaitre 0.4s ease 0.9s forwards;
+    opacity: 0;
+    /* commence invisible, l'animation le rend visible */
+}
+
+@keyframes monterApparaitre {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#btn-continuer {
+    font-family: Georgia, serif;
+    font-size: clamp(14px, 2.1vw, 22px);
+    letter-spacing: 3px;
+    padding: 13px 40px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #cc1100, #880000);
+    border: 3px solid #ff3311;
+    color: white;
+    transition: transform 0.12s;
+}
+
+#btn-continuer:hover {
+    transform: scale(1.07);
+}
+
+
+/* ============================================
+   ÉCRAN FIN (DEZOOM)
+   Fond + employé + bulle de dialogue
+   ============================================ */
+
+#ecran-fin {
+    background: black;
+    overflow: hidden;
+}
+
+/* Le fond qui va dé-zoomer */
+#fin-fond {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+/* Le personnage (bonhomme) à gauche */
+#fin-employe {
+    position: absolute;
+    left: 25%;
+    bottom: 0;
+    height: 90%;
+    width: auto;
+    /* mix-blend-mode: screen;   ← supprime ça */
+    /* filter: brightness(1.05) contrast(1.05);  ← supprime ça aussi */
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+/* La bulle de dialogue à droite */
+#bulle-dialogue {
+    position: absolute;
+    left: 45%;
+    top: 10%;
+    width: 42%;
+    max-width: 480px;
+    background: white;
+    border: 3px solid #ddd;
+    border-radius: 16px;
+    padding: 22px 26px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    /* cachée au départ */
+    z-index: 20;
+    transition: opacity 0.4s ease;
+}
+
+/* La petite flèche en bas de la bulle */
+#bulle-dialogue::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 30px;
+    border: 11px solid transparent;
+    border-top-color: white;
+    border-bottom: 0;
+}
+
+#bulle-dialogue::before {
+    content: '';
+    position: absolute;
+    bottom: -24px;
+    left: 27px;
+    border: 13px solid transparent;
+    border-top-color: #ddd;
+    border-bottom: 0;
+}
+
+/* Le titre dans la bulle (VICTOIRE! ou GAME OVER) */
+#bulle-titre {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(12px, 1.7vw, 19px);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+#bulle-titre.victoire {
+    color: #005500;
+}
+
+#bulle-titre.defaite {
+    color: #aa0000;
+}
+
+/* Le texte qui s'écrit lettre par lettre */
+#bulle-texte {
+    font-style: italic;
+    font-size: clamp(11px, 1.3vw, 15px);
+    line-height: 1.6;
+    color: #222;
+    font-family: 'Times New Roman', serif;
+}
+
+/* Le curseur clignotant (comme un terminal) */
+#bulle-curseur {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: #333;
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: clignote-curseur 0.55s step-end infinite;
+}
+
+@keyframes clignote-curseur {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Bouton QUITTER en bas de l'écran fin */
+#btn-fin-quitter {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #cc1100, #880000);
+    border: 3px solid #ff3311;
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(15px, 2.4vw, 26px);
+    letter-spacing: 5px;
+    padding: 13px 50px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    /* caché au départ */
+    transition: opacity 0.4s ease, transform 0.12s;
+    z-index: 30;
+}
+
+/* Classe ajoutée en JS pour le rendre visible */
+#btn-fin-quitter.visible {
+    opacity: 1;
+}
+
+#btn-fin-quitter:hover {
+    transform: translateX(-50%) scale(1.07);
+}
+
+#message-options {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: #FFD700;
+    font-size: 2rem;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 2px solid #FFD700;
+    text-align: center;
+    z-index: 9999;
+    display: none;
+    /* caché par défaut */
+}
+
+#message-quitter {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: #FFD700;
+    font-size: 2rem;
+    padding: 30px 40px;
+    border-radius: 12px;
+    border: 2px solid #FFD700;
+    text-align: center;
+    z-index: 9999;
+    display: none;
+}
+
+/* ============================================
+   CONFETTIS
+   ============================================ */
+
+/* Chaque confetti est une image qui tombe */
+.confetti {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    mix-blend-mode: screen;
+    animation: tomber linear forwards;
+}
+
+@keyframes tomber {
+    0% {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(108vh) rotate(560deg);
+        opacity: 0;
+    }
+}
